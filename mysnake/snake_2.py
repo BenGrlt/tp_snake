@@ -7,11 +7,11 @@ from random import randint
 import pygame as pg
 
 pg.init()
-screen = pg.display.set_mode((400, 400))
+screen = pg.display.set_mode((300, 300))
 clock = pg.time.Clock()
 
 nb_tuiles_L, nb_tuiles_l = 30,30
-dim_tuiles_L, dim_tuiles_l = 400/nb_tuiles_L,400/nb_tuiles_l
+dim_tuiles_L, dim_tuiles_l = 300/nb_tuiles_L,300/nb_tuiles_l
 
 def damier():
     for i in range(nb_tuiles_L):
@@ -35,18 +35,17 @@ def damier():
 # les coordonnées du corps du serpent
 snake =[[10, 15], [11, 15], [12, 15]]
 def move(A):
-    for i in range(len(A)-1):
-         A[i]=A[i+1]
-         A[i][0]+=10
-         A[-1][0]+=10
     for elt in A:
-        x, y = elt[0], elt[1]
-        width, height = dim_tuiles_L, dim_tuiles_l 
-        rect = pg.Rect(x, y, width, height)
-        color = (0,255,0)        
-        # et on le dessine comme ceci dans l'écran virtuel
-        pg.draw.rect(screen, color, rect)
-        pg.display.update()
+            x, y = elt[0]*10, elt[1]*10
+            width, height = dim_tuiles_L, dim_tuiles_l 
+            rect = pg.Rect(x, y, width, height)
+            color = (0,255,0)        
+            # et on le dessine comme ceci dans l'écran virtuel
+            pg.draw.rect(screen, color, rect)
+            pg.display.update()
+    for elt in A:
+         elt[0]+=1
+    
 
 
 # on rajoute une condition à la boucle: si on la passe à False le programme s'arrête
