@@ -36,7 +36,8 @@ def damier():
 # les coordonnées du corps du serpent
 snake =[[10, 15], [11, 15], [12, 15]]
 direction=[1,0]
-fruit=[10,10]
+fruit=[12,17]
+score = 0
 
 def print_fruit():
     x, y = fruit[0]*10, fruit[1]*10
@@ -46,20 +47,6 @@ def print_fruit():
     # et on le dessine comme ceci dans l'écran virtuel
     pg.draw.rect(screen, color, rect)
     pg.display.update()
-
-def move(A):
-    M=A.copy()
-    for i in range(len(M)-1):
-         A[i]=M[i+1].copy() 
-    A[-1][0]+=1  
-    for elt in A:
-            x, y = elt[0]*10, elt[1]*10
-            width, height = dim_tuiles_L, dim_tuiles_l 
-            rect = pg.Rect(x, y, width, height)
-            color = (0,255,0)        
-            # et on le dessine comme ceci dans l'écran virtuel
-            pg.draw.rect(screen, color, rect)
-            pg.display.update() 
 
 def move(A,direction):
     M=A.copy()
@@ -82,6 +69,7 @@ running = True
 while running:
 
     clock.tick(1)
+    pg.display.set_caption(f"Score: {score}")
     damier()
     print_fruit()
     move(snake,direction)
@@ -110,11 +98,19 @@ while running:
                          if direction!=[0,-1]:
                                direction=[0,1]
     if snake[-1]==fruit:
-          fruit[0]=random.randint(0,30)
-          fruit[1]=random.randint(0,30)
+          score+=1
+          fruit[0]=random.randint(0,29)
+          fruit[1]=random.randint(0,29)
           a=snake[0][0]+direction[0]
           b=snake[0][1]+direction[1]
           snake.insert(0,[a,b])
+    elif snake[-1][0]==-1or snake[-1][0]==30 or snake[-1][1]==-1 or snake[-1][1]==30:
+          print("GAME OVER") 
+          running=False
+    for i in range(len(snake)-1):
+         if snake[-1]==snake[i]:
+             print("GAME OVER") 
+             running=False
     
     # Enfin on rajoute un appel à pg.quit()
 # Cet appel va permettre à Pygame de "bien s'éteindre" et éviter des bugs sous Windows
