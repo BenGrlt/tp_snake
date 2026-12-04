@@ -5,6 +5,7 @@ avec la touche 'q', ou avec la souris en fermant la fenêtre
 
 from random import randint
 import pygame as pg
+import random 
 
 pg.init()
 screen = pg.display.set_mode((300, 300))
@@ -35,6 +36,17 @@ def damier():
 # les coordonnées du corps du serpent
 snake =[[10, 15], [11, 15], [12, 15]]
 direction=[1,0]
+fruit=[10,10]
+
+def print_fruit():
+    x, y = fruit[0]*10, fruit[1]*10
+    width, height = dim_tuiles_L, dim_tuiles_l 
+    rect = pg.Rect(x, y, width, height)
+    color = (255,0,0)        
+    # et on le dessine comme ceci dans l'écran virtuel
+    pg.draw.rect(screen, color, rect)
+    pg.display.update()
+
 def move(A):
     M=A.copy()
     for i in range(len(M)-1):
@@ -71,6 +83,7 @@ while running:
 
     clock.tick(1)
     damier()
+    print_fruit()
     move(snake,direction)
     # on itère sur tous les évênements qui ont eu lieu depuis le précédent appel
     # ici donc tous les évènements survenus durant la seconde précédente
@@ -96,13 +109,13 @@ while running:
             elif event.key==pg.K_DOWN:
                          if direction!=[0,-1]:
                                direction=[0,1]
-
-    # xxx ici c'est discutable, car si on tape 'q'
-    # on va quand même changer de couleur avant de sortir...
+    if snake[-1]==fruit:
+          fruit[0]=random.randint(0,30)
+          fruit[1]=random.randint(0,30)
+          a=snake[0][0]+direction[0]
+          b=snake[0][1]+direction[1]
+          snake.insert(0,[a,b])
     
-
-
-
-# Enfin on rajoute un appel à pg.quit()
+    # Enfin on rajoute un appel à pg.quit()
 # Cet appel va permettre à Pygame de "bien s'éteindre" et éviter des bugs sous Windows
 pg.quit()
