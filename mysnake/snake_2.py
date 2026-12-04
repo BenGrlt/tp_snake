@@ -34,7 +34,12 @@ def damier():
 
 # les coordonnées du corps du serpent
 snake =[[10, 15], [11, 15], [12, 15]]
+direction=[1,0]
 def move(A):
+    M=A.copy()
+    for i in range(len(M)-1):
+         A[i]=M[i+1].copy() 
+    A[-1][0]+=1  
     for elt in A:
             x, y = elt[0]*10, elt[1]*10
             width, height = dim_tuiles_L, dim_tuiles_l 
@@ -42,19 +47,31 @@ def move(A):
             color = (0,255,0)        
             # et on le dessine comme ceci dans l'écran virtuel
             pg.draw.rect(screen, color, rect)
-            pg.display.update()
+            pg.display.update() 
+
+def move(A,direction):
+    M=A.copy()
+    for i in range(len(M)-1):
+         A[i]=M[i+1].copy() 
+    A[-1][0]+=direction[0]
+    A[-1][1]+=direction[1] 
     for elt in A:
-         elt[0]+=1
+            x, y = elt[0]*10, elt[1]*10
+            width, height = dim_tuiles_L, dim_tuiles_l 
+            rect = pg.Rect(x, y, width, height)
+            color = (0,255,0)        
+            # et on le dessine comme ceci dans l'écran virtuel
+            pg.draw.rect(screen, color, rect)
+            pg.display.update()      
+ 
     
-
-
 # on rajoute une condition à la boucle: si on la passe à False le programme s'arrête
 running = True
 while running:
 
     clock.tick(1)
     damier()
-    move(snake)
+    move(snake,direction)
     # on itère sur tous les évênements qui ont eu lieu depuis le précédent appel
     # ici donc tous les évènements survenus durant la seconde précédente
     for event in pg.event.get():
@@ -67,6 +84,18 @@ while running:
             # si la touche est "Q" on veut quitter le programme
             if event.key == pg.K_q:
                 running = False
+            elif event.key==pg.K_RIGHT:
+                         if direction!=[-1,0]:
+                            direction=[1,0]
+            elif event.key==pg.K_LEFT:
+                         if direction!=[1,0]:
+                            direction=[-1,0]
+            elif event.key==pg.K_UP:
+                         if direction!=[0,1]:
+                               direction=[0,-1]
+            elif event.key==pg.K_DOWN:
+                         if direction!=[0,-1]:
+                               direction=[0,1]
 
     # xxx ici c'est discutable, car si on tape 'q'
     # on va quand même changer de couleur avant de sortir...
